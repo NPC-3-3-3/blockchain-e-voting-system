@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - SecureVote</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🔗</div>
+            <span class="logo-text">SecureVote</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="voter.html">Voter Portal</a>
+            <a href="admin.html" class="active">Admin Portal</a>
+        </nav>
+        <div class="connection-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Login Panel (shown when not authenticated) -->
+            <div id="loginPanel" class="wallet-panel">
+                <h2>🔐 Admin Login</h2>
+                <p>Enter the admin password to access the dashboard</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="password" class="form-input" id="adminPassword" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+
+            <!-- Dashboard (shown when authenticated) -->
+            <div id="dashboardPanel" style="display: none;">
+                <div class="d-flex justify-between align-center mb-3">
+                    <h2>⚙️ Admin Dashboard</h2>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-grid mb-4">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalElections">0</div>
+                        <div class="stat-label">Total Elections</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeElections">0</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalVotes">0</div>
+                        <div class="stat-label">Total Votes</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard">
+                    <!-- Sidebar -->
+                    <div class="sidebar">
+                        <ul class="sidebar-menu">
+                            <li><a href="#elections" class="active" onclick="showSection('elections')">📋 Elections</a></li>
+                            <li><a href="#create" onclick="showSection('create')">➕ Create Election</a></li>
+                            <li><a href="#candidates" onclick="showSection('candidates')">👥 Add Candidates</a></li>
+                            <li><a href="#results" onclick="showSection('results')">📊 View Results</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="content-area">
+                        <!-- Elections Section -->
+                        <section id="electionsSection">
+                            <h3 class="mb-2">All Elections</h3>
+                            <div id="adminElectionGrid" class="election-grid">
+                                <!-- Elections will be loaded here -->
+                            </div>
+                        </section>
+                        
+                        <!-- Create Election Section -->
+                        <section id="createSection" style="display: none;">
+                            <div class="glass-card">
+                                <h3 class="mb-3">Create New Election</h3>
+                                <form id="createElectionForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Election Name *</label>
+                                        <input type="text" class="form-input" id="electionName" placeholder="e.g., Presidential Election 2024" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Description *</label>
+                                        <textarea class="form-input" id="electionDescription" placeholder="Describe the election purpose..." required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Duration (hours) *</label>
+                                        <input type="number" class="form-input" id="electionDuration" placeholder="24" value="24" min="1" max="8760" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Create Election</button>
+                                </form>
+                            </div>
+                        </section>
+                        
+                        <!-- Add Candidates Section -->
+                        <section id="candidatesSection" style="display: none;">
+                            <div class="glass-card">
+                                <h3 class="mb-3">Add Candidate to Election</h3>
+                                <form id="addCandidateForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Election ID *</label>
+                                        <input type="number" class="form-input" id="candidateElectionId" placeholder="e.g., 1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Candidate Name *</label>
+                                        <input type="text" class="form-input" id="candidateName" placeholder="e.g., John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Party/Organization *</label>
+                                        <input type="text" class="form-input" id="candidateParty" placeholder="e.g., Democratic Party" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Add Candidate</button>
+                                </form>
+                            </div>
+                        </section>
+                        
+                        <!-- Results Section -->
+                        <section id="resultsSection" style="display: none;">
+                            <h3 class="mb-2">Election Results</h3>
+                            <p class="mb-3">Click "View Results" on any election card to see detailed results.</p>
+                            <div class="glass-card">
+                                <p class="text-center">Select an election from the Elections tab to view its results.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>📊 Election Results</h2>
+                <button class="modal-close" id="closeResultsModal">×</button>
+            </div>
+            <div id="resultsModalBody">
+                <!-- Results content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🔗 SecureVote - Blockchain E-Voting System</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Section navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.getElementById('electionsSection').style.display = 'none';
+            document.getElementById('createSection').style.display = 'none';
+            document.getElementById('candidatesSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            
+            // Show selected section
+            document.getElementById(sectionId + 'Section').style.display = 'block';
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-menu a').forEach(a => {
+                a.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

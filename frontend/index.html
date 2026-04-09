@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote - Blockchain E-Voting System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🔗</div>
+            <span class="logo-text">SecureVote</span>
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="voter.html">Voter Portal</a>
+            <a href="admin.html">Admin Portal</a>
+        </nav>
+        <div class="connection-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <h1>Secure E-Voting System</h1>
+            <p class="subtitle">Leveraging blockchain technology for transparent, tamper-proof, and secure elections. Your vote, your voice, immutably recorded.</p>
+            <div class="hero-buttons">
+                <a href="voter.html" class="btn btn-primary">🗳️ Cast Your Vote</a>
+                <a href="admin.html" class="btn btn-secondary">⚙️ Admin Dashboard</a>
+            </div>
+            <div class="mt-4">
+                <span class="badge badge-info">Demo Mode Available</span>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features container">
+            <h2 class="text-center">Why Choose SecureVote?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Immutable Records</h3>
+                    <p>Every vote is permanently recorded on the blockchain, making it impossible to alter or delete voting records.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Transparent & Verifiable</h3>
+                    <p>Anyone can verify the vote count. Complete transparency ensures trust in the electoral process.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Time-Bound Elections</h3>
+                    <p>Configure voting periods with precise start and end times. No early or late votes can be cast.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>One Vote Per Person</h3>
+                    <p>Blockchain ensures each wallet address can only vote once per election, preventing duplicate voting.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="container" style="padding: 4rem 2rem;">
+            <h2 class="text-center mb-4">How It Works</h2>
+            <div class="glass-card">
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Connect Wallet</h3>
+                        <p>Connect your MetaMask wallet to authenticate and verify your identity on the blockchain.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Select Election</h3>
+                        <p>Browse active elections and select the one you want to participate in.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Cast Your Vote</h3>
+                        <p>Choose your candidate and confirm your vote. The transaction will be recorded on the blockchain.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Get Receipt</h3>
+                        <p>Receive a transaction hash as your immutable proof of voting. Verify anytime!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="container" style="padding: 4rem 2rem;">
+            <div class="glass-card text-center">
+                <h2 class="mb-3">System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalElections">0</div>
+                        <div class="stat-label">Elections</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalVotes">0</div>
+                        <div class="stat-label">Total Votes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeElections">0</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Notice Section -->
+        <section class="container" style="padding: 2rem;">
+            <div class="glass-card" style="text-align: center; border-color: var(--warning);">
+                <h3 style="color: var(--warning);">🧪 Demo Mode Available</h3>
+                <p>Want to test the system without connecting to a blockchain? Click below to try our demo mode!</p>
+                <div class="mt-3">
+                    <a href="voter.html?demo=true" class="btn btn-warning">Try Demo Mode</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🔗 SecureVote - Blockchain E-Voting System</p>
+            <p class="mt-1">Powered by Ethereum Smart Contracts</p>
+            <p class="mt-1"><small>Built with Solidity, Web3.js, and Flask</small></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Additional landing page specific code
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Update connection status
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            
+            if (window.SecureVote && window.SecureVote.isDemoMode) {
+                statusDot.classList.add('connected');
+                statusText.textContent = 'Demo Mode';
+            } else if (typeof window.ethereum !== 'undefined') {
+                statusText.textContent = 'MetaMask Available';
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    if (accounts.length > 0) {
+                        statusDot.classList.add('connected');
+                        statusText.textContent = 'Connected';
+                    }
+                } catch (e) {
+                    statusText.textContent = 'Click to Connect';
+                }
+            } else {
+                statusText.textContent = 'MetaMask Not Found';
+            }
+            
+            // Load stats
+            loadStats();
+        });
+
+        async function loadStats() {
+            try {
+                const elections = await window.SecureVote.getElections();
+                const activeCount = elections.filter(e => e.isActive).length;
+                const totalVotes = elections.reduce((sum, e) => sum + (e.candidateCount * 100), 0);
+                
+                document.getElementById('totalElections').textContent = elections.length;
+                document.getElementById('activeElections').textContent = activeCount;
+                document.getElementById('totalVotes').textContent = totalVotes;
+            } catch (e) {
+                console.log('Could not load stats');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Portal - SecureVote</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🔗</div>
+            <span class="logo-text">SecureVote</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="voter.html" class="active">Voter Portal</a>
+            <a href="admin.html">Admin Portal</a>
+        </nav>
+        <div class="connection-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Wallet Panel (shown when not connected) -->
+            <div id="walletPanel" class="wallet-panel">
+                <h2>🗳️ Voter Portal</h2>
+                <p>Connect your wallet to cast your vote</p>
+                <div class="wallet-address" id="walletAddress">Not Connected</div>
+                <button class="btn btn-primary mt-2" id="connectWalletBtn">
+                    🔗 Connect Wallet
+                </button>
+                <div class="mt-3">
+                    <p class="text-center"><small>Or use <a href="?demo=true" style="color: var(--warning);">Demo Mode</a> to test without a wallet</small></p>
+                </div>
+            </div>
+
+            <!-- Dashboard Content (shown when connected) -->
+            <div id="dashboardContent" style="display: none;">
+                <div class="d-flex justify-between align-center mb-3">
+                    <h2>Active Elections</h2>
+                    <div class="connection-status">
+                        <span class="status-dot connected"></span>
+                        <span id="connectedAddress">-</span>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="search-filter-bar">
+                    <input type="text" class="search-input" id="electionSearch" placeholder="Search elections...">
+                    <select class="filter-select" id="electionFilter">
+                        <option value="all">All Elections</option>
+                        <option value="active" selected>Active Only</option>
+                        <option value="ended">Ended</option>
+                    </select>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid mb-3">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalElections">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeElections">0</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalVotes">0</div>
+                        <div class="stat-label">Votes Cast</div>
+                    </div>
+                </div>
+
+                <!-- Elections Grid -->
+                <div id="electionGrid" class="election-grid">
+                    <!-- Elections will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Election Modal -->
+    <div id="electionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Election Details</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🔗 SecureVote - Blockchain E-Voting System</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voter.js"></script>
+</body>
+</html>

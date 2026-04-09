@@ -1,0 +1,6 @@
+flask==3.0.0
+flask-cors==4.0.0
+web3==6.11.3
+solc-select==1.4.3
+eth-account==0.9.0
+python-dotenv==1.0.0
